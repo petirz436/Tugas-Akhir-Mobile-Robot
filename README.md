@@ -133,6 +133,15 @@ Di Terminal 2 (`teleop_wasd.py`), operator dapat mengendalikan robot dan berpind
 
 ## 4. Panduan untuk Engineer
 
+### Algoritma yang Digunakan (Sesuai Materi Presentasi UAS)
+1. **Kinematika *Differential Drive* (`mybot`):** Jarak antar roda `0.495 m`, diameter roda `0.15 m`, radius aman `0.38 m`, dengan LiDAR 2D 360° (`720 samples`, `0.20–12.0 m`, `20 Hz`) dan odometri (`30 Hz`).
+2. **Google Cartographer 2D SLAM (`mybot_cartographer.lua`):**
+   - *Local SLAM:* *Online Correlative Scan Matching* membentuk *submap* lokal.
+   - *Global SLAM:* *Pose Graph Loop Closure* setiap `35` node (`min_score = 0.65`) untuk mengoreksi *drift* dan menerbitkan `/map` (`0.05 m/sel`).
+3. **Costmap 2D & *Inflation Layer* (`costmap_common_params.yaml`):** Menginflasi rintangan pada `robot_radius = 0.38 m`, `inflation_radius = 0.48 m`, dan `cost_scaling_factor = 6.0`.
+4. **Frontier-Based Exploration (`frontier_explorer.py`):** Deteksi batas *Free–Unknown/Uncertain*, *Euclidean Distance Transform* (`clearance ≥ 0.62 m`), *Active LiDAR Escape* (deteksi macet `7 detik`), mode pindah area `ALT-REGION`, *Auto-Save* peta, dan *Return to Home*.
+5. **Navigasi Otonom (`AMCL` + `NavfnROS` + `DWA`):** Lokalisasi `500–2000` partikel, pencarian jalur terpendek *Global Planner*, dan *Dynamic Window Approach* (`240` sampel `(v, ω)`, `sim_time = 1.5 s`), plus *Manual Override* (`teleop_wasd.py`).
+
 ### Arsitektur Sistem & Topik ROS
 - **Node Utama:**
   - `gazebo` + `differential_drive_controller` + `gazebo_ros_head_hokuyo_controller`

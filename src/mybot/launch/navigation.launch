@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="use_rviz" default="true"/>
+  <arg name="map_file" default="$(find mybot)/maps/peta_arena.yaml"/>
+  <arg name="initial_pose_x" default="2.0"/>
+  <arg name="initial_pose_y" default="18.8"/>
+  <arg name="initial_pose_a" default="-1.5708"/>
+  <param name="/use_sim_time" value="true"/>
+
+  <!-- Map Server: memuat peta arena 10m x 20m hasil Full Autonomous SLAM -->
+  <node name="map_server" pkg="map_server" type="map_server" args="$(arg map_file)" output="screen"/>
+
+  <!-- AMCL: Lokalisasi Robot pada Peta (disesuaikan dengan spawn pojok kiri atas) -->
+  <node pkg="amcl" type="amcl" name="amcl" output="screen">
+    <param name="odom_frame_id" value="odom"/>
+    <param name="base_frame_id" value="base_footprint"/>
+    <param name="global_frame_id" value="map"/>
+    <param name="initial_pose_x" value="$(arg initial_pose_x)"/>
+    <param name="initial_pose_y" value="$(arg initial_pose_y)"/>
+    <param name="initial_pose_a" value="$(arg initial_pose_a)"/>
+    <param name="initial_cov_xx" value="0.25"/>
+    <param name="initial_cov_yy" value="0.25"/>
+    <param name="initial_cov_aa" value="0.10"/>
+    <param name="min_particles" value="500"/>
+    <param name="max_particles" value="2000"/>
+    <param name="update_min_d" value="0.15"/>
+    <param name="update_min_a" value="0.15"/>
+    <remap from="scan" to="/scan"/>
+  </node>
+
+  <!-- Move Base: Navigasi Otonom (Global Planner + DWA Local Planner + Recovery) -->
+  <node pkg="move_base" type="move_base" name="move_base" respawn="false" output="screen">
+    <param name="base_local_planner" value="dwa_local_planner/DWAPlannerROS"/>
+    <param name="recovery_behavior_enabled" value="true"/>
+    <param name="clearing_rotation_allowed" value="true"/>
+    <param name="controller_patience" value="5.0"/>
+    <param name="planner_patience" value="5.0"/>
+    <rosparam file="$(find mybot)/config/costmap_common_params.yaml" command="load" ns="global_costmap"/>
+    <rosparam file="$(find mybot)/config/costmap_common_params.yaml" command="load" ns="local_costmap"/>
+    <rosparam file="$(find mybot)/config/local_costmap_params.yaml" command="load"/>
+    <rosparam file="$(find mybot)/config/global_costmap_params.yaml" command="load"/>
+    <rosparam file="$(find mybot)/config/dwa_local_planner_params.yaml" command="load"/>
+  </node>
+
+  <!-- RViz: klik '2D Nav Goal' di toolbar atas untuk navigasi otonom -->
+  <node if="$(arg use_rviz)" name="rviz" pkg="rviz" type="rviz" args="-d $(find mybot)/config/slam.rviz" output="screen"/>
+</launch>
+

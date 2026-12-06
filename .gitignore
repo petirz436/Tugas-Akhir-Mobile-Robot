@@ -1,0 +1,6 @@
+build/
+devel/
+*.pyc
+__pycache__/
+src/mybot/meshes/arena/arena_structures.stl
+src/mybot/meshes/arena/base_link.stl

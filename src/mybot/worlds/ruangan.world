@@ -1,0 +1,291 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="default">
+
+    <!-- Pencahayaan Scene Cerah -->
+    <scene>
+      <ambient>0.65 0.65 0.65 1</ambient>
+      <background>0.22 0.25 0.30 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <!-- Cahaya Matahari Lokal -->
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>5 5 12 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.25 0.25 0.25 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.4 0.2 -0.9</direction>
+    </light>
+
+    <!-- Lantai Dasar Fisik (Ground Plane) -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material>
+            <ambient>0.18 0.20 0.24 1</ambient>
+            <diffuse>0.22 0.24 0.28 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Work Arena 1 (Bagian Selatan: Y = 0..10m) -->
+    <model name="work_arena">
+      <static>true</static>
+      <pose>0 0 0.032 0 0 0</pose>
+      <link name="arena_link">
+
+        <!-- 1. Lantai Kayu Coklat Terang -->
+        <visual name="floor_visual">
+          <geometry>
+            <mesh>
+              <uri>model://mybot/meshes/arena/arena_floor.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.68 0.52 0.34 1</ambient>
+            <diffuse>0.78 0.60 0.40 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+
+        <!-- 2. Forklift Kuning -->
+        <collision name="forklift_collision">
+          <geometry>
+            <mesh>
+              <uri>model://mybot/meshes/arena/arena_forklift.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="forklift_visual">
+          <geometry>
+            <mesh>
+              <uri>model://mybot/meshes/arena/arena_forklift.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.90 0.72 0.05 1</ambient>
+            <diffuse>0.98 0.80 0.08 1</diffuse>
+            <specular>0.25 0.25 0.25 1</specular>
+          </material>
+        </visual>
+
+        <!-- 3. Tong Sampah Biru (4 Buah) -->
+        <collision name="bins_collision">
+          <geometry>
+            <mesh>
+              <uri>model://mybot/meshes/arena/arena_bins.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="bins_visual">
+          <geometry>
+            <mesh>
+              <uri>model://mybot/meshes/arena/arena_bins.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.10 0.35 0.75 1</ambient>
+            <diffuse>0.15 0.45 0.90 1</diffuse>
+            <specular>0.20 0.20 0.20 1</specular>
+          </material>
+        </visual>
+
+        <!-- 4. Lemari / Kios Abu-abu Perak -->
+        <collision name="kiosk_collision">
+          <geometry>
+            <mesh>
+              <uri>model://mybot/meshes/arena/arena_kiosk.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="kiosk_visual">
+          <geometry>
+            <mesh>
+              <uri>model://mybot/meshes/arena/arena_kiosk.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.55 0.58 0.62 1</ambient>
+            <diffuse>0.68 0.70 0.75 1</diffuse>
+            <specular>0.25 0.25 0.25 1</specular>
+          </material>
+        </visual>
+
+        <!-- 5. Keranjang Kawat, Pagar & Conveyor (Hitam/Abu-abu Gelap) -->
+        <collision name="structures_collision">
+          <geometry>
+            <mesh>
+              <uri>model://mybot/meshes/arena/arena_structures.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="structures_visual">
+          <geometry>
+            <mesh>
+              <uri>model://mybot/meshes/arena/arena_structures.stl</uri>
+              <scale>0.001 0.001 0.001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.18 0.19 0.21 1</ambient>
+            <diffuse>0.25 0.27 0.30 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+
+        <!-- 6 & 7. Kotak + Rangka Trolley (Collision Box ringan agar Gazebo cepat & LiDAR solid) -->
+        <collision name="trolley_1_box_col">
+          <pose>3.120 4.955 0.995 0 0 0</pose>
+          <geometry><box><size>0.66 1.53 1.85</size></box></geometry>
+        </collision>
+        <collision name="trolley_2_box_col">
+          <pose>3.120 6.595 0.995 0 0 0</pose>
+          <geometry><box><size>0.66 1.53 1.85</size></box></geometry>
+        </collision>
+        <collision name="trolley_3_box_col">
+          <pose>3.125 7.795 0.995 0 0 0</pose>
+          <geometry><box><size>1.53 0.67 1.85</size></box></geometry>
+        </collision>
+        <visual name="trolley_box_1_vis">
+          <geometry><mesh><uri>model://mybot/meshes/arena/Component3_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry>
+          <material><ambient>0.05 0.65 0.60 1</ambient><diffuse>0.08 0.80 0.72 1</diffuse></material>
+        </visual>
+        <visual name="trolley_box_2_vis">
+          <geometry><mesh><uri>model://mybot/meshes/arena/Component5_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry>
+          <material><ambient>0.05 0.65 0.60 1</ambient><diffuse>0.08 0.80 0.72 1</diffuse></material>
+        </visual>
+        <visual name="trolley_box_3_vis">
+          <geometry><mesh><uri>model://mybot/meshes/arena/Component24_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry>
+          <material><ambient>0.05 0.65 0.60 1</ambient><diffuse>0.08 0.80 0.72 1</diffuse></material>
+        </visual>
+        <visual name="trolley_frame_1_vis">
+          <geometry><mesh><uri>model://mybot/meshes/arena/Component6_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry>
+          <material><ambient>0.12 0.12 0.14 1</ambient><diffuse>0.18 0.18 0.20 1</diffuse></material>
+        </visual>
+        <visual name="trolley_frame_2_vis">
+          <geometry><mesh><uri>model://mybot/meshes/arena/Component21_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry>
+          <material><ambient>0.12 0.12 0.14 1</ambient><diffuse>0.18 0.18 0.20 1</diffuse></material>
+        </visual>
+        <visual name="trolley_frame_3_vis">
+          <geometry><mesh><uri>model://mybot/meshes/arena/Component22_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry>
+          <material><ambient>0.12 0.12 0.14 1</ambient><diffuse>0.18 0.18 0.20 1</diffuse></material>
+        </visual>
+
+      </link>
+    </model>
+
+    <!-- Work Arena 2 (Duplikat Memanjang ke Utara: Y = 10..20m) -->
+    <model name="work_arena_2">
+      <static>true</static>
+      <pose>0 10 0.032 0 0 0</pose>
+      <link name="arena_link_2">
+        <visual name="floor_visual_2">
+          <geometry><mesh><uri>model://mybot/meshes/arena/arena_floor.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry>
+          <material><ambient>0.68 0.52 0.34 1</ambient><diffuse>0.78 0.60 0.40 1</diffuse><specular>0.08 0.08 0.08 1</specular></material>
+        </visual>
+        <collision name="forklift_collision_2"><geometry><mesh><uri>model://mybot/meshes/arena/arena_forklift.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry></collision>
+        <visual name="forklift_visual_2">
+          <geometry><mesh><uri>model://mybot/meshes/arena/arena_forklift.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry>
+          <material><ambient>0.90 0.72 0.05 1</ambient><diffuse>0.98 0.80 0.08 1</diffuse><specular>0.25 0.25 0.25 1</specular></material>
+        </visual>
+        <collision name="bins_collision_2"><geometry><mesh><uri>model://mybot/meshes/arena/arena_bins.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry></collision>
+        <visual name="bins_visual_2">
+          <geometry><mesh><uri>model://mybot/meshes/arena/arena_bins.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry>
+          <material><ambient>0.10 0.35 0.75 1</ambient><diffuse>0.15 0.45 0.90 1</diffuse><specular>0.20 0.20 0.20 1</specular></material>
+        </visual>
+        <collision name="kiosk_collision_2"><geometry><mesh><uri>model://mybot/meshes/arena/arena_kiosk.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry></collision>
+        <visual name="kiosk_visual_2">
+          <geometry><mesh><uri>model://mybot/meshes/arena/arena_kiosk.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry>
+          <material><ambient>0.55 0.58 0.62 1</ambient><diffuse>0.68 0.70 0.75 1</diffuse><specular>0.25 0.25 0.25 1</specular></material>
+        </visual>
+        <collision name="structures_collision_2"><geometry><mesh><uri>model://mybot/meshes/arena/arena_structures.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry></collision>
+        <visual name="structures_visual_2">
+          <geometry><mesh><uri>model://mybot/meshes/arena/arena_structures.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry>
+          <material><ambient>0.18 0.19 0.21 1</ambient><diffuse>0.25 0.27 0.30 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+        </visual>
+        <collision name="trolley_1_box_col_2"><pose>3.120 4.955 0.995 0 0 0</pose><geometry><box><size>0.66 1.53 1.85</size></box></geometry></collision>
+        <collision name="trolley_2_box_col_2"><pose>3.120 6.595 0.995 0 0 0</pose><geometry><box><size>0.66 1.53 1.85</size></box></geometry></collision>
+        <collision name="trolley_3_box_col_2"><pose>3.125 7.795 0.995 0 0 0</pose><geometry><box><size>1.53 0.67 1.85</size></box></geometry></collision>
+        <visual name="trolley_box_1_vis_2"><geometry><mesh><uri>model://mybot/meshes/arena/Component3_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry><material><ambient>0.05 0.65 0.60 1</ambient><diffuse>0.08 0.80 0.72 1</diffuse></material></visual>
+        <visual name="trolley_box_2_vis_2"><geometry><mesh><uri>model://mybot/meshes/arena/Component5_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry><material><ambient>0.05 0.65 0.60 1</ambient><diffuse>0.08 0.80 0.72 1</diffuse></material></visual>
+        <visual name="trolley_box_3_vis_2"><geometry><mesh><uri>model://mybot/meshes/arena/Component24_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry><material><ambient>0.05 0.65 0.60 1</ambient><diffuse>0.08 0.80 0.72 1</diffuse></material></visual>
+        <visual name="trolley_frame_1_vis_2"><geometry><mesh><uri>model://mybot/meshes/arena/Component6_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry><material><ambient>0.12 0.12 0.14 1</ambient><diffuse>0.18 0.18 0.20 1</diffuse></material></visual>
+        <visual name="trolley_frame_2_vis_2"><geometry><mesh><uri>model://mybot/meshes/arena/Component21_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry><material><ambient>0.12 0.12 0.14 1</ambient><diffuse>0.18 0.18 0.20 1</diffuse></material></visual>
+        <visual name="trolley_frame_3_vis_2"><geometry><mesh><uri>model://mybot/meshes/arena/Component22_1.stl</uri><scale>0.001 0.001 0.001</scale></mesh></geometry><material><ambient>0.12 0.12 0.14 1</ambient><diffuse>0.18 0.18 0.20 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Pagar Keliling Arena (10m x 20m: X=0..10, Y=0..20) -->
+    <model name="perimeter_fence">
+      <static>true</static>
+      <link name="fence_link">
+        <!-- Pagar Selatan (Y = -0.075) -->
+        <collision name="fence_south_col">
+          <pose>5.0 -0.075 0.60 0 0 0</pose>
+          <geometry><box><size>10.30 0.15 1.20</size></box></geometry>
+        </collision>
+        <visual name="fence_south_vis">
+          <pose>5.0 -0.075 0.60 0 0 0</pose>
+          <geometry><box><size>10.30 0.15 1.20</size></box></geometry>
+          <material><ambient>0.85 0.65 0.05 1</ambient><diffuse>0.95 0.72 0.08 1</diffuse></material>
+        </visual>
+
+        <!-- Pagar Utara (Y = 20.075) -->
+        <collision name="fence_north_col">
+          <pose>5.0 20.075 0.60 0 0 0</pose>
+          <geometry><box><size>10.30 0.15 1.20</size></box></geometry>
+        </collision>
+        <visual name="fence_north_vis">
+          <pose>5.0 20.075 0.60 0 0 0</pose>
+          <geometry><box><size>10.30 0.15 1.20</size></box></geometry>
+          <material><ambient>0.85 0.65 0.05 1</ambient><diffuse>0.95 0.72 0.08 1</diffuse></material>
+        </visual>
+
+        <!-- Pagar Barat (X = -0.075) -->
+        <collision name="fence_west_col">
+          <pose>-0.075 10.0 0.60 0 0 0</pose>
+          <geometry><box><size>0.15 20.30 1.20</size></box></geometry>
+        </collision>
+        <visual name="fence_west_vis">
+          <pose>-0.075 10.0 0.60 0 0 0</pose>
+          <geometry><box><size>0.15 20.30 1.20</size></box></geometry>
+          <material><ambient>0.85 0.65 0.05 1</ambient><diffuse>0.95 0.72 0.08 1</diffuse></material>
+        </visual>
+
+        <!-- Pagar Timur (X = 10.075) -->
+        <collision name="fence_east_col">
+          <pose>10.075 10.0 0.60 0 0 0</pose>
+          <geometry><box><size>0.15 20.30 1.20</size></box></geometry>
+        </collision>
+        <visual name="fence_east_vis">
+          <pose>10.075 10.0 0.60 0 0 0</pose>
+          <geometry><box><size>0.15 20.30 1.20</size></box></geometry>
+          <material><ambient>0.85 0.65 0.05 1</ambient><diffuse>0.95 0.72 0.08 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
