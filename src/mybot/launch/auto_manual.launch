@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="with_gazebo" default="true"/>
+  <arg name="gui" default="true"/>
+  <arg name="start_mode" default="AUTO"/>
+  <arg name="use_goal" default="true"/>
+  <arg name="spawn_x" default="2.0"/>
+  <arg name="spawn_y" default="18.8"/>
+  <arg name="spawn_yaw" default="-1.5708"/>
+
+  <!-- Opsional: jalankan Gazebo + robot -->
+  <include if="$(arg with_gazebo)" file="$(find mybot)/launch/gazebo.launch">
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="spawn_x" value="$(arg spawn_x)"/>
+    <arg name="spawn_y" value="$(arg spawn_y)"/>
+    <arg name="spawn_yaw" value="$(arg spawn_yaw)"/>
+  </include>
+
+  <!-- Node pengemudi otonom berbasis LiDAR (/scan) + goal pojok kiri atas ke pojok kanan bawah -->
+  <node name="autonomous_driver" pkg="mybot" type="autonomous_driver.py" output="screen">
+    <param name="start_mode" value="$(arg start_mode)"/>
+    <param name="use_goal" value="$(arg use_goal)"/>
+    <param name="linear_speed" value="0.42"/>
+    <param name="angular_speed" value="0.70"/>
+    <param name="safe_dist" value="0.95"/>
+    <param name="stop_dist" value="0.55"/>
+    <param name="backup_dist" value="0.36"/>
+  </node>
+</launch>
+

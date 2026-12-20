@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="scan_topic" default="/scan"/>
+
+  <!-- Node SLAM GMapping -->
+  <node pkg="gmapping" type="slam_gmapping" name="slam_gmapping" output="screen">
+    <param name="base_frame" value="base_footprint"/>
+    <param name="odom_frame" value="odom"/>
+    <param name="map_frame" value="map"/>
+    <param name="map_update_interval" value="2.0"/>
+    <param name="maxUrange" value="10.0"/>
+    <param name="linearUpdate" value="0.2"/>
+    <param name="angularUpdate" value="0.2"/>
+    <param name="delta" value="0.05"/>
+    <remap from="scan" to="$(arg scan_topic)"/>
+  </node>
+
+  <!-- Buka RViz dengan konfigurasi otomatis (Map + LaserScan + RobotModel) -->
+  <node pkg="rviz" type="rviz" name="rviz" args="-d $(find mybot)/config/slam.rviz"/>
+</launch>
+

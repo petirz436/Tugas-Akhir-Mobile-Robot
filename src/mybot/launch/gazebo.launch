@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="spawn_x" default="2.0"/>
+  <arg name="spawn_y" default="18.8"/>
+  <arg name="spawn_yaw" default="-1.5708"/>
+
+  <!-- Tambahkan src workspace ke GAZEBO_MODEL_PATH agar model://mybot/... terbaca Gazebo -->
+  <env name="GAZEBO_MODEL_PATH" value="$(find mybot)/..:$(optenv GAZEBO_MODEL_PATH)" />
+
+  <!-- Load robot_description dari Xacro -->
+  <param name="robot_description" command="$(find xacro)/xacro '$(find mybot)/urdf/robot.xacro'" />
+
+  <!-- Jalankan Gazebo dengan ruangan.world (work_arena 3D) -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find mybot)/worlds/ruangan.world"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="$(arg gui)"/>
+  </include>
+
+  <!-- Publish state joint dan TF robot -->
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"/>
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+
+  <!-- Spawn robot mybot di pojok kiri atas (x=2.0, y=18.8) menghadap selatan -->
+  <node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model"
+        args="-urdf -model mybot -param robot_description -x $(arg spawn_x) -y $(arg spawn_y) -z 0.05 -Y $(arg spawn_yaw)"
+        output="screen"/>
+</launch>

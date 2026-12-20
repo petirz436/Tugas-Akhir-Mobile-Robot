@@ -1,0 +1,20 @@
+# ROS / Catkin build artifacts
+build/
+devel/
+*.pyc
+__pycache__/
+
+# IDE & temporary folders
+.vscode/
+~p/
+
+# Dokumen internal, progres, presentasi, dan bahan bacaan (tidak dipublikasikan ke GitHub)
+PROGRESSION.md
+laporan_uas/
+tugas mobile robot tm14/
+src/mybot/bacaan/
+src/drive-download-*.zip
+
+# File STL > 100 MB (batas ukuran file GitHub)
+src/mybot/meshes/arena/arena_structures.stl
+src/mybot/meshes/arena/base_link.stl
